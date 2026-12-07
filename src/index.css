@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --space-black: #02050c;
+  --midnight-blue: #07152b;
+  --electric-blue: #4b8dff;
+  --ice-white: #eaf5ff;
+  --nebula-purple: #6854b8;
+  --subtle-cyan: #65ddf5;
+}
+
+@layer base {
+  html {
+    background-color: var(--space-black);
+    color: var(--ice-white);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--space-black);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #02050c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(75, 141, 255, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b8dff;
+}
+
+.cosmic-text-gradient {
+  background: linear-gradient(135deg, #eaf5ff 0%, #65ddf5 52%, #4b8dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes cosmicShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.cosmic-shimmer-text {
+  background: linear-gradient(110deg, #eaf5ff 0%, #9ad9ff 32%, #65ddf5 50%, #eaf5ff 68%, #4b8dff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(101, 221, 245, 0.24));
+  animation: cosmicShimmer 8s ease-in-out infinite;
+}
+
+.nebula-backdrop {
+  background-image:
+    radial-gradient(ellipse at 70% 15%, rgba(75, 141, 255, 0.14), transparent 52%),
+    radial-gradient(ellipse at 18% 45%, rgba(104, 84, 184, 0.12), transparent 50%),
+    radial-gradient(ellipse at 82% 78%, rgba(101, 221, 245, 0.08), transparent 48%);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #65ddf5;
+  outline-offset: 3px;
+}
